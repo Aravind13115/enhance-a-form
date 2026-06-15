@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Kelly: The Swift — Free Fire Style Main Menu UI</title>
+    <meta
+      name="description"
+      content="Free Fire mobile-game style main menu overlay for Kelly: The Swift."
+    />
+    <meta name="theme-color" content="#07070b" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+
+  </head>
+
+<body>
+    <div class="game-root">
+      <!-- Auth gate + Menu + Game layers -->
+      <div id="auth-gate" class="layer" hidden>
+        <div class="auth-bg" aria-hidden="true"></div>
+        <div class="auth-wrap" role="dialog" aria-modal="true" aria-label="Login">
+          <div class="auth-card">
+            <div class="auth-title">Welcome Back</div>
+            <div class="auth-sub">Sign in to continue.</div>
+
+            <div class="auth-providers" role="group" aria-label="Authentication providers">
+
+              <button
+                class="provider-btn provider-btn--google"
+                type="button"
+                data-provider="google"
+                aria-label="Sign in with Google"
+              >
+                <span class="provider-logo provider-logo--google" aria-hidden="true">
+                  <!-- Google "G" mark -->
+                  <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false">
+                    <path fill="#4285F4" d="M24 9.5c3.3 0 6 1.2 8.2 3.3l6-6C34.1 2.9 29.4 1 24 1 14.6 1 6.7 6.4 2.8 14.2l7.1 5.5C11.9 13.1 17.5 9.5 24 9.5z"/>
+                    <path fill="#34A853" d="M46.1 24.5c0-1.4-.1-2.4-.4-3.6H24v9.1h12.6c-.6 3.1-2.2 5.8-4.8 7.6l7.3 5.7c4.3-4 6-9.8 6-18.8z"/>
+                    <path fill="#FBBC05" d="M10.1 28.8c-.4-1.2-.7-2.5-.7-3.8s.3-2.6.7-3.8l-7.3-5.7C1.2 20.6 1 22.5 1 25s.2 4.4 1.8 9.5l7.3-5.7z"/>
+                    <path fill="#EA4335" d="M24 47c5.4 0 10-1.8 13.3-5.1l-7.3-5.7c-1.9 1.3-4.3 2-6 2-6.5 0-12.1-3.6-14.1-9.2l-7.1 5.5C6.7 41.6 14.6 47 24 47z"/>
+                  </svg>
+                </span>
+                <span class="provider-btn__text">Sign in with Google</span>
+              </button>
+
+              <button
+                class="provider-btn provider-btn--microsoft"
+                type="button"
+                data-provider="microsoft"
+                aria-label="Sign in with Microsoft"
+              >
+                <span class="provider-logo provider-logo--microsoft" aria-hidden="true">
+                  <!-- Microsoft Windows mark -->
+                  <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false">
+                    <rect x="4" y="4" width="20" height="20" rx="2" fill="#F25022"/>
+                    <rect x="24" y="4" width="20" height="20" rx="2" fill="#7FBA00"/>
+                    <rect x="4" y="24" width="20" height="20" rx="2" fill="#00A4EF"/>
+                    <rect x="24" y="24" width="20" height="20" rx="2" fill="#FFB900"/>
+                  </svg>
+                </span>
+                <span class="provider-btn__text">Sign in with Microsoft</span>
+              </button>
+
+              <button
+                class="provider-btn provider-btn--guest"
+                type="button"
+                data-provider="guest"
+                aria-label="Log in as Guest"
+              >
+                <span class="provider-logo provider-logo--guest" aria-hidden="true">
+                  <!-- subtle person icon -->
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5S7 4.3 7 7s2.3 5 5 5Zm0 2c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6Z"/>
+                  </svg>
+                </span>
+                <span class="provider-btn__text">Log in as Guest</span>
+              </button>
+            </div>
+
+            <div class="auth-footer">
+              <span class="auth-footer-pill" aria-hidden="true">DEMO</span>
+              <button class="auth-reset" type="button" aria-label="Reset unlock">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div id="menu" class="layer">
+      <!-- Background cinematic layers (placeholder; replace with actual art later) -->
+      <div class="bg" aria-hidden="true">
+        <div class="smoke smoke-1"></div>
+        <div class="smoke smoke-2"></div>
+
+        <div class="neon-bokeh"></div>
+
+        <!-- “Kelly concept art” placeholder (full-body cinematic silhouette) -->
+        <div class="kelly-concept" role="img" aria-label="Kelly concept art placeholder"></div>
+      </div>
+
+      <!-- HUD Overlay -->
+      <div class="hud" role="application" aria-label="Main menu HUD">
+        <!-- Top: currency + quick actions -->
+        <div class="hud-top">
+          <section class="profile-card" aria-label="Profile">
+            <div class="profile-avatar" aria-hidden="true">K</div>
+            <div class="profile-meta">
+              <div class="profile-name">Kelly · Swift</div>
+              <div class="profile-sub">Rank: <span id="rank">Diamond IV</span></div>
+              <div class="player-id-row">
+                <label class="player-id-label" for="playerIdInput">Player ID</label>
+                <input
+                  id="playerIdInput"
+                  class="player-id-input"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  value="1"
+                  aria-describedby="playerIdHelp"
+                />
+                <div id="playerIdHelp" class="sr-only">Used to load/save stats from the server.</div>
+              </div>
+            </div>
+            <button class="icon-btn" type="button" aria-label="Open profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"
+                />
+              </svg>
+            </button>
+          </section>
+
+          <div class="currency" aria-label="Currency counters">
+            <div class="cur cur-gold" aria-label="Gold">
+              <span class="cur-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M12 2 2 7l10 5 10-5-10-5Zm0 7L2 4v10l10 5 10-5V4l-10 5Zm0 6L2 10v10l10 5 10-5V10l-10 5Z"
+                  />
+                </svg>
+              </span>
+              <span class="cur-value" id="gold">12,450</span>
+            </div>
+
+            <div class="cur cur-diamond" aria-label="Diamonds">
+              <span class="cur-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="m7 2 5 4 5-4 5 7-7 13H9L2 9l5-7Zm5 8 5-4-5-3-5 3 5 4Z"
+                  />
+                </svg>
+              </span>
+              <span class="cur-value" id="diamonds">320</span>
+            </div>
+          </div>
+
+          <button class="shop-btn" type="button" aria-label="Shop">
+            <span class="shop-badge" aria-hidden="true">NEW</span>
+            <span class="shop-text">SHOP</span>
+            <span class="shop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2ZM7.1 14h9.9c.75 0 1.4-.41 1.74-1.03L22 6H6L7.1 14Zm-1.6-8h14.3L18.5 12H8.5L5.5 6Z"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Middle: Character art panel + tabs -->
+        <div class="hud-mid">
+          <div class="character-area" aria-label="Character selection">
+            <div class="character-tabs" role="tablist" aria-label="Characters">
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-tab="kelly"
+                data-active
+              >
+                <span class="tab-dot" aria-hidden="true"></span>
+                KELLY
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="nova">
+                <span class="tab-dot" aria-hidden="true"></span>
+                NOVA
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="ember">
+                <span class="tab-dot" aria-hidden="true"></span>
+                EMBER
+              </button>
+            </div>
+
+            <div class="character-panel">
+              <div class="character-visual" data-panel="kelly" data-active>
+                <div class="visual-label">Kelly · The Swift</div>
+                <div class="visual-sub">Bright yellow track jacket · confident stride</div>
+              </div>
+
+              <div class="character-visual" data-panel="nova">
+                <div class="visual-label">Nova · Neon Runner</div>
+                <div class="visual-sub">Cyberpunk suit concept placeholder</div>
+              </div>
+
+              <div class="character-visual" data-panel="ember">
+                <div class="visual-label">Ember · Heatwave</div>
+                <div class="visual-sub">Molten glow concept placeholder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-right: START GAME -->
+        <div class="hud-bottom">
+          <button class="start-btn" type="button" aria-label="Start game">
+            <span class="start-glow" aria-hidden="true"></span>
+            <span class="start-text">START GAME</span>
+            <span class="start-keys" aria-hidden="true">ENTER</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scanlines" aria-hidden="true"></div>
+      </div>
+
+      <!-- GAME SCREEN (hidden until START GAME) -->
+      <main id="game" class="layer" hidden>
+        <canvas id="game-canvas" aria-label="Game canvas"></canvas>
+
+        <div id="game-hud" class="game-hud" role="application" aria-label="Game HUD">
+          <div class="game-hud-top">
+            <div class="hud-pill" aria-label="Player">
+              Player: <span id="hud-player">—</span>
+            </div>
+            <div class="hud-pill" aria-label="Session gold">
+              Gold: <span id="hud-gold">0</span>
+            </div>
+            <div class="hud-pill" aria-label="Session diamonds">
+              Diamonds: <span id="hud-diamonds">0</span>
+            </div>
+          </div>
+
+          <div class="game-hud-bottom">
+            <div class="help-text">Press <strong>ESC</strong> to exit & save.</div>
+          </div>
+        </div>
+
+        <div id="toast" class="toast" hidden aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
+
+
